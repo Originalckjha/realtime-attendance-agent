@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Realtime Attendance Agent. Runs on a Windows PC on the same network as a Realtime biometric attendance machine
+    (tested with the RS9n): reads the punches from the machine and delivers the new ones to a CSV file, to a web
+    address as JSON, or to HRHub. README.md explains the set-up; Install-AttendanceAgent.ps1 does it.
+
+    It talks to the machine through Realtime's own 64-bit SBXPC library, which is NOT part of this repository (it is
+    Realtime's software). Copy SBXPCDLL64.dll, SBPCCOMM64.dll and GEN_FONT64.dll from the Dll folder of Realtime's
+    Data Transfer Utility into the sdk folder at the top of the repository (git ignores it). Without them the agent
+    builds, but cannot read the machine.
+  -->
+  <PropertyGroup>
+    <!-- No window of its own: the scheduled task runs it quietly. Run from a terminal, it writes to that terminal
+         (pipe it, e.g. "| Out-Host", so PowerShell waits). Everything also goes to agent.log. -->
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>RealtimeAttendanceAgent</AssemblyName>
+    <RootNamespace>RealtimeAttendanceAgent</RootNamespace>
+    <Description>Reads the punches from a Realtime biometric attendance machine and delivers the new ones to a CSV file, a web address or HRHub.</Description>
+    <!-- Realtime's SBXPCDLL64.dll is a 64-bit Windows library. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RealtimeAttendanceAgent.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\sdk\*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

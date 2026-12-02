@@ -1,0 +1,21 @@
+<Project>
+  <!--
+    Shared build settings for the agent and its tests (MSBuild applies this file automatically).
+
+    Target framework: .NET 10 (LTS, supported until November 2028). global.json asks for the .NET 10 SDK or later.
+    The installed agent is self-contained, so the PCs that run it need no .NET.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Written without nullable reference types and implicit usings; switching them on would only add warnings. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Authors>ckjha</Authors>
+    <Product>Realtime Attendance Agent</Product>
+    <Copyright>Copyright (c) 2026 ckjha</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <Deterministic>true</Deterministic>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+  </PropertyGroup>
+</Project>

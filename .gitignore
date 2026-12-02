@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+TestResults/
+.vs/
+.vscode/
+*.user
+
+# Realtime's SBXPC library (SBXPCDLL64.dll, SBPCCOMM64.dll, GEN_FONT64.dll) and its header belong to Realtime:
+# copied locally into sdk/, never committed.
+sdk/*
+!sdk/README.md
+*.dll
+*.h
+
+# An agent's own files hold keys, addresses and punches: never commit them.
+settings.json
+agent-state.json
+*.log
+*.csv
